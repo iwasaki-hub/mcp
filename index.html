@@ -2,6 +2,31 @@
 layout: default
 title: 学習ホーム
 ---
-<section class="hero"><p class="eyebrow">MODEL CONTEXT PROTOCOL / 学習ノート</p><h1>MCPを、使いながら学ぶ。</h1><p>AIと外部サービスをつなぐ仕組みを、実際の操作結果とともに振り返る学習ライブラリです。</p><a class="button" href="#records">学習記録を見る</a></section>
-<section id="records" aria-labelledby="records-title"><h2 id="records-title">実践記録</h2><p class="muted">実行済みの結果と未確認事項を区別して記録しています。</p><div class="cards">{% assign records = site.pages | where: "learning_record", true | sort: "record_date" | reverse %}{% for record in records %}<article class="record"><p class="eyebrow">{{ record.service | escape }} · {{ record.record_date | date: "%Y-%m-%d" }}</p><h3><a href="{{ record.url | relative_url }}">{{ record.title | escape }}</a></h3><p>{{ record.summary | escape }}</p><p class="status">{{ record.status | escape }}</p></article>{% endfor %}</div></section>
-<section class="next"><h2>次の学習</h2><p>MongoDB Atlas の接続先・権限を確認し、練習用データベースで検索と集計を体験する。</p><p><a href="https://github.com/mongodb-js/mongodb-mcp-server">MongoDB MCP Server 公式リポジトリ</a></p></section>
+<section class="hero" aria-labelledby="hero-title">
+  <p class="eyebrow">MCP 実践ノート</p>
+  <h1 id="hero-title">MCPを、使いながら学ぶ。</h1>
+  <p>AIと外部サービスをつなぐ仕組みを、実際の操作結果とともに振り返る学習ライブラリです。</p>
+  <a class="button" href="#records">学習記録を見る</a>
+</section>
+<section id="records" class="section" aria-labelledby="records-title">
+  <h2 id="records-title" class="section-heading">実践記録</h2>
+  {% assign records = site.pages | where: "learning_record", true | sort: "record_date" | reverse %}
+  <p class="muted">{{ records.size }} 件の記録。実行済みの結果と未確認事項を区別しています。</p>
+  <div class="cards">
+    {% for record in records %}
+    <article class="record">
+      <p class="eyebrow">{{ record.service | escape }} · <time datetime="{{ record.record_date | date: '%Y-%m-%d' }}">{{ record.record_date | date: '%Y-%m-%d' }}</time></p>
+      <h3><a class="record-link" href="{{ record.url | relative_url }}">{{ record.title | escape }}</a></h3>
+      <p>{{ record.summary | escape }}</p>
+      <p class="status">状態：{{ record.status | escape }}</p>
+    </article>
+    {% else %}
+    <p>学習記録はまだありません。追加された記録はここに表示されます。</p>
+    {% endfor %}
+  </div>
+</section>
+<section class="next" aria-labelledby="next-title">
+  <h2 id="next-title" class="section-heading">次の学習</h2>
+  <p>MongoDB Atlas の接続先・権限を確認し、練習用データベースで検索と集計を体験する。</p>
+  <a href="https://github.com/mongodb-js/mongodb-mcp-server">MongoDB MCP Server 公式リポジトリ</a>
+</section>
