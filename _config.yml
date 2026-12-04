@@ -4,3 +4,4 @@ markdown: kramdown
 exclude:
   - AGENTS.md
   - README.md
+  - quality
