@@ -1,3 +1,12 @@
+---
+layout: record
+title: MongoDB Atlas MCP 初回体験
+learning_record: true
+service: MongoDB Atlas
+record_date: 2026-12-04
+summary: プロジェクト一覧の読み取り操作を実行し、MCPの応答を確認。
+status: ツール応答済み・DB接続未確認
+---
 # MongoDB Atlas MCP 初回体験
 
 - 実施日: 2026-12-04 (JST)
