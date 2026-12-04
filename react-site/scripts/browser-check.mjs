@@ -13,7 +13,23 @@ try {
   await page.goto(base);await page.locator('main h1').waitFor();
   assert.equal(await page.locator('main h1').count(),1);
   await page.keyboard.press('Tab');assert.equal(await page.locator(':focus').getAttribute('href'),'#main');
-  const dashboard=page.locator('.dashboard');
+  const dashboard=page.locator('#dashboard');
+  const headerLink=page.locator('header a[href$="#dashboard"]');
+  assert.equal(await headerLink.count(),1);
+  await headerLink.focus();await page.keyboard.press('Enter');
+  assert.equal(new URL(page.url()).hash,'#dashboard');
+  assert.equal(await dashboard.count(),1);
+  if(width<896)await page.locator('.mobile-learning-nav summary').click();
+  const side=page.locator('.learning-sidebar a[href$="#dashboard"]:visible');
+  assert.equal(await side.count(),1);
+  await side.click();
+  assert.equal(new URL(page.url()).hash,'#dashboard');
+  const contrast=await page.evaluate(()=>{
+   const css=getComputedStyle(document.documentElement);
+   const lum=hex=>{const a=hex.trim().slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*a[0]+.7152*a[1]+.0722*a[2]};
+   return [['--text','--bg'],['--muted','--bg'],['--accent','--bg'],['--accent','--surface'],['--accent','--accent-soft'],['--accent-hover','--surface'],['--focus','--bg']].map(([a,b])=>{const x=lum(css.getPropertyValue(a)),y=lum(css.getPropertyValue(b));return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)});
+  });
+  assert.ok(contrast.every(v=>v>=4.5),'theme contrast '+contrast);
   const select=dashboard.locator('select').first();
   await select.selectOption('学習済み');
   assert.ok((await dashboard.locator('[role=status]').innerText()).includes('保存しました'));
@@ -31,6 +47,9 @@ try {
    for(const img of await page.locator('main img').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(e=>e.decode());}
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow '+width+' '+link);
   }
+  await page.locator('header a[href$="#dashboard"]').click();await dashboard.waitFor();
+  assert.equal(new URL(page.url()).hash,'#dashboard');
+  assert.equal(await dashboard.evaluate(e=>document.activeElement===e),true);
   assert.deepEqual(errors,[]);await page.close();
  }
 } finally {await browser?.close();server.kill();}
