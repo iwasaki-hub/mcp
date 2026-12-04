@@ -1,0 +1,6 @@
+title: MCP Learning Lab
+lang: ja
+markdown: kramdown
+exclude:
+  - AGENTS.md
+  - README.md
