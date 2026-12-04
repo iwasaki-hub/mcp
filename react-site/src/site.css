@@ -19,3 +19,10 @@
 .dashboard-service label { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s2); font-size:.875rem; }
 .dashboard-service select { min-height:var(--target); max-width:100%; font:inherit; color:var(--text); background:var(--surface); border:1px solid var(--muted); border-radius:var(--s2); padding:var(--s2); }
 .dashboard-sr { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+.dashboard { scroll-margin-block-start: var(--s4); }
+.dashboard-stats > div { border-top: 3px solid var(--accent-decoration); }
+.dashboard-progress progress { border: 1px solid var(--accent); border-radius: var(--radius); overflow: hidden; background: var(--accent-soft); }
+.dashboard-progress progress::-webkit-progress-bar { background: var(--accent-soft); }
+.dashboard-progress progress::-webkit-progress-value { background: var(--accent); }
+.dashboard-progress progress::-moz-progress-bar { background: var(--accent); }
