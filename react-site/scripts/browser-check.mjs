@@ -7,23 +7,31 @@ try {
  const base='http://127.0.0.1:4173/mcp/';
  for(let i=0;i<50;i++){try{if((await fetch(base)).ok)break;}catch{} await new Promise(r=>setTimeout(r,200));}
  browser=await chromium.launch();
- for(const width of [320,375,768,1280]){
+ for(const width of [320,375,768,895,896,897,1280]){
   const page=await browser.newPage({viewport:{width,height:900}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base);await page.locator('main h1').waitFor();
   assert.equal(await page.locator('main h1').count(),1);
   await page.keyboard.press('Tab');assert.equal(await page.locator(':focus').getAttribute('href'),'#main');
   const dashboard=page.locator('#dashboard');
-  const headerLink=page.locator('header a[href$="#dashboard"]');
+  const toggle=page.locator('.menu-toggle');
+  if(width<896){
+   assert.equal(await toggle.isVisible(),true);
+   assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+   const size=await toggle.boundingBox();assert.ok(size.width>=44&&size.height>=44);
+   await toggle.focus();await page.keyboard.press('Enter');
+   assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+   await page.keyboard.press('Tab');await page.keyboard.press('Escape');
+   assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+   assert.equal(await toggle.evaluate(e=>document.activeElement===e),true);
+   await toggle.click();
+  }else{assert.equal(await toggle.isVisible(),false);}
+  const headerLink=page.locator('header a[href$="#dashboard"]:visible');
   assert.equal(await headerLink.count(),1);
   await headerLink.focus();await page.keyboard.press('Enter');
   assert.equal(new URL(page.url()).hash,'#dashboard');
-  assert.equal(await dashboard.count(),1);
-  if(width<896)await page.locator('.mobile-learning-nav summary').click();
-  const side=page.locator('.learning-sidebar a[href$="#dashboard"]:visible');
-  assert.equal(await side.count(),1);
-  await side.click();
-  assert.equal(new URL(page.url()).hash,'#dashboard');
+  if(width<896)assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+  else await page.locator('.learning-sidebar a[href$="#dashboard"]').click();
   const contrast=await page.evaluate(()=>{
    const css=getComputedStyle(document.documentElement);
    const lum=hex=>{const a=hex.trim().slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*a[0]+.7152*a[1]+.0722*a[2]};
@@ -47,7 +55,8 @@ try {
    for(const img of await page.locator('main img').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(e=>e.decode());}
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow '+width+' '+link);
   }
-  await page.locator('header a[href$="#dashboard"]').click();await dashboard.waitFor();
+  if(width<896)await page.locator('.menu-toggle').click();
+  await page.locator('header a[href$="#dashboard"]:visible').click();await dashboard.waitFor();
   assert.equal(new URL(page.url()).hash,'#dashboard');
   assert.equal(await dashboard.evaluate(e=>document.activeElement===e),true);
   assert.deepEqual(errors,[]);await page.close();
