@@ -1,4 +1,8 @@
 ---
 layout: default
 ---
-<article class="article"><p><a href="{{ '/' | relative_url }}">← 学習ホーム</a></p>{{ content }}<p><a href="{{ '/' | relative_url }}">学習記録一覧へ戻る</a></p></article>
+<article class="article">
+  <p><a class="back" href="{{ '/' | relative_url }}#records">← 学習記録一覧へ</a></p>
+  {{ content }}
+  <p><a class="back" href="{{ '/' | relative_url }}#records">学習記録一覧へ戻る</a></p>
+</article>
