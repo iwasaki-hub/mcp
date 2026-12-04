@@ -19,3 +19,7 @@
 - 採用版 v1.0.0、固定SHA c5106e9285fb48eb2e2feabab7ae8504bf14a853。Web UI作業開始時に[固定索引](https://github.com/iwasaki-hub/codex-tips/blob/c5106e9285fb48eb2e2feabab7ae8504bf14a853/rules/web-design/README.md)と[AI運用](https://github.com/iwasaki-hub/codex-tips/blob/c5106e9285fb48eb2e2feabab7ae8504bf14a853/rules/web-design/AI.md)を読み、適用IDと検証方法を確認する。
 - [プロジェクト設定・設計書](quality/web-design.md)と[UIレビュー・PRチェック](quality/web-review.md)を更新する。WCAG 2.2 AAを目標とするが、適合は検証なしに表明しない。
 - 必須項目がFAILまたは未確認の場合は自動マージを停止する。例外は責任者の明示承認を必要とする。
+
+## マージ承認（2026-12-04 更新）
+
+- 本リポジトリでユーザーが依頼した変更のPRは、追加のマージ承認を不要とする。未確認の検証が残る場合も、内容と影響を明記し、品質上の未完了とマージの実行を区別する。今回のPR #3 はユーザーの包括的マージ承認により進める。既知の重大な不具合、必須チェック失敗、競合、機密情報、権限不足は停止条件とし、GitHubの保護設定を回避しない。変更自体の承認範囲、本番DB・課金・公開設定等の個別承認は維持する。
