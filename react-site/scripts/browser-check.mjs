@@ -13,6 +13,16 @@ try {
   await page.goto(base);await page.locator('main h1').waitFor();
   assert.equal(await page.locator('main h1').count(),1);
   await page.keyboard.press('Tab');assert.equal(await page.locator(':focus').getAttribute('href'),'#main');
+  const dashboard=page.locator('.dashboard');
+  const select=dashboard.locator('select').first();
+  await select.selectOption('学習済み');
+  assert.ok((await dashboard.locator('[role=status]').innerText()).includes('保存しました'));
+  await page.reload();await dashboard.waitFor();
+  assert.equal(await select.inputValue(),'学習済み');
+  await select.focus();await page.keyboard.press('Home');await page.keyboard.press('Enter');
+  await select.selectOption('未学習');
+  assert.equal(await dashboard.locator('progress').getAttribute('value'),'0');
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'dashboard overflow '+width);
   const links=await page.locator('main a.record-link').evaluateAll(es=>es.map(e=>e.href));
   assert.ok(links.length>=3);
   for(const link of links){
