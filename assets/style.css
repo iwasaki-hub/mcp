@@ -69,3 +69,9 @@ footer a { display: inline-flex; align-items: center; min-height: var(--target);
   .desktop-learning-nav { display: block; }
   .mobile-learning-nav { display: none; }
 }
+
+/* Reusable learning illustrations. */
+.learning-figure { margin: var(--s5) 0; min-width: 0; }
+.learning-figure img { display: block; width: 100%; max-width: 100%; height: auto; border-radius: var(--radius); }
+.learning-figure figcaption { color: var(--muted); font-size: .875rem; margin-top: var(--s3); }
+.figure-link { display: inline-flex; align-items: center; min-height: var(--target); padding-block: var(--s2); font-weight: 600; }

@@ -24,6 +24,25 @@ status: 管理API応答確認済み・DB接続未確認
 
 一覧操作はすべて正常応答。組織名とIDは公開記録から除外した。
 
+## MongoDB Atlasの構造
+
+<figure class="learning-figure">
+  <img src="{{ '/assets/images/mongodb-atlas-structure.png' | relative_url }}" alt="組織の中にプロジェクト、クラスター、データベース、コレクション、ドキュメントが順に含まれる階層図。右側に接続確認結果と学習キャラクター。" width="1448" height="1086" loading="lazy" decoding="async">
+  <figcaption>図1：Atlasの管理階層とデータ構造。接続確認結果は2026年12月4日時点。学習用の概念図であり、実際にすべての階層が存在することを示すものではありません。</figcaption>
+  <a class="figure-link" href="{{ '/assets/images/mongodb-atlas-structure.png' | relative_url }}">構造図を原寸で表示する（PNG・約1.6 MB）</a>
+</figure>
+
+外側から内側へ順に理解します。各親階層には複数の子要素が存在できます。
+
+1. **Organization（組織）**：アクセス権限やプロジェクトを管理する最上位の単位。
+2. **Project（プロジェクト）**：クラスターなどのリソースをまとめる管理単位。
+3. **Cluster（クラスター）**：MongoDBが稼働する環境。
+4. **Database（データベース）**：関連するコレクションをまとめる単位。
+5. **Collection（コレクション）**：ドキュメントの集合。
+6. **Document（ドキュメント）**：1件ごとのデータ。MongoDBではBSON形式で保存される。
+
+上の実行結果のとおり、組織1件、プロジェクト0件、クラスター0件を取得しました。DBへの直接接続は未確認です。
+
 ## 学んだこと
 
 Atlasの管理階層は組織 → プロジェクト → クラスター。クラスター内のデータベースやコレクションへの接続は管理APIの応答とは別に確認する必要がある。
