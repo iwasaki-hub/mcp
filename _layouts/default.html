@@ -18,7 +18,19 @@
       </ul>
     </nav>
   </header>
-  <main id="main" class="wrap" tabindex="-1">{{ content }}</main>
+  <div class="wrap learning-shell">
+    <aside class="learning-sidebar" aria-label="学習メニュー">
+      <div class="desktop-learning-nav">
+        <p class="sidebar-title">学習メニュー</p>
+        {% include learning-nav.html %}
+      </div>
+      <details class="mobile-learning-nav">
+        <summary>学習メニュー</summary>
+        {% include learning-nav.html %}
+      </details>
+    </aside>
+    <main id="main" class="learning-main" tabindex="-1">{{ content }}</main>
+  </div>
   <footer class="wrap">MCP 実践・学習記録 · <a href="https://github.com/iwasaki-hub/mcp">ソースコード</a></footer>
 </body>
 </html>

@@ -1,0 +1,17 @@
+<nav class="learning-nav" aria-label="サービス別学習記録">
+  <a class="side-link" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>学習ホーム{% if page.url == '/' %}<span class="current-label">現在のページ</span>{% endif %}</a>
+  {% assign groups = site.pages | where: "learning_record", true | group_by: "service" | sort: "name" %}
+  {% for group in groups %}
+  <section class="side-group">
+    <p class="side-heading">{{ group.name | escape }}</p>
+    <ul>
+      {% assign entries = group.items | sort: "path" %}
+      {% for entry in entries %}
+      <li><a class="side-link" href="{{ entry.url | relative_url }}"{% if entry.url == page.url %} aria-current="page"{% endif %}>{{ entry.title | escape }}{% if entry.url == page.url %}<span class="current-label">現在のページ</span>{% endif %}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% else %}
+  <p class="muted">学習記録はまだありません。</p>
+  {% endfor %}
+</nav>
