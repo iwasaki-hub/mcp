@@ -1,0 +1,25 @@
+{
+  "name": "mcp-learning-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/check-output.mjs",
+    "preview": "vite preview",
+    "test": "node --test scripts/*.test.mjs"
+  },
+  "dependencies": {
+    "react": "19.2.1",
+    "react-dom": "19.2.1",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3",
+    "vite": "7.2.6",
+    "@vitejs/plugin-react": "5.1.1",
+    "@types/node": "22.19.1"
+  }
+}
