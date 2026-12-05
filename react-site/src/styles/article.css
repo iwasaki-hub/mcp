@@ -1,0 +1,5 @@
+.table-wrap { max-width: 100%; overflow-x: auto; margin-block: var(--s4); }
+.table-wrap table { border-collapse: collapse; width: 100%; }
+.table-wrap th, .table-wrap td { border: 1px solid var(--border); padding: var(--s2); text-align: start; }
+.article img { max-width: 100%; height: auto; }
+
