@@ -17,6 +17,8 @@ export default defineConfig({
           writeFileSync(target, html);
         }
       }
+      for(const route of ['dashboard','records']) { mkdirSync(resolve(out,route),{recursive:true}); writeFileSync(resolve(out,route,'index.html'),html); }
+      writeFileSync(resolve(out,'404.html'),html);
       cpSync(resolve(root, 'assets/images'), resolve(out, 'assets/images'), {recursive:true});
       writeFileSync(resolve(out, '.nojekyll'), '');
     }

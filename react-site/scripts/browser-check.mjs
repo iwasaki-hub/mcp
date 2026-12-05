@@ -14,7 +14,7 @@ try {
   assert.equal(await page.locator('main h1').count(),1);
   await page.keyboard.press('Tab');assert.equal(await page.locator(':focus').getAttribute('href'),'#main');
   const dashboard=page.locator('#dashboard');
-  assert.equal(await dashboard.locator('.dashboard-stats > div').count(),4);
+  await page.evaluate(()=>{window.__spaMarker=123});
   assert.ok(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--chakra-colors-emerald-lab-accent').trim().length>0),'Chakra theme token');
   const toggle=page.locator('.menu-toggle');
   if(width<896){
@@ -28,12 +28,15 @@ try {
    assert.equal(await toggle.evaluate(e=>document.activeElement===e),true);
    await toggle.click();
   }else{assert.equal(await toggle.isVisible(),false);}
-  const headerLink=page.locator('header a[href$="#dashboard"]:visible');
+  const headerLink=page.locator('header a[href$="/dashboard/"]:visible');
   assert.equal(await headerLink.count(),1);
   await headerLink.focus();await page.keyboard.press('Enter');
-  assert.equal(new URL(page.url()).hash,'#dashboard');
+  assert.equal(new URL(page.url()).pathname,'/mcp/dashboard/');
   if(width<896)assert.equal(await toggle.getAttribute('aria-expanded'),'false');
-  else await page.locator('.learning-sidebar a[href$="#dashboard"]').click();
+  else await page.locator('.learning-sidebar a[href$="/dashboard/"]').click();
+  await dashboard.waitFor();assert.equal(await dashboard.locator('.dashboard-stats > div').count(),4);
+  assert.equal(await page.evaluate(()=>window.__spaMarker),123);
+  await page.goBack();await page.locator('#hero-title').waitFor();await page.goForward();await dashboard.waitFor();
   const contrast=await page.evaluate(()=>{
    const css=getComputedStyle(document.documentElement);
    const lum=hex=>{const a=hex.trim().slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*a[0]+.7152*a[1]+.0722*a[2]};
@@ -49,6 +52,7 @@ try {
   await select.selectOption('未学習');
   assert.equal(await dashboard.locator('progress').getAttribute('value'),'0');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'dashboard overflow '+width);
+  await page.goto(base+'records/');await page.locator('#records-title').waitFor();
   const links=await page.locator('main a.record-link').evaluateAll(es=>es.map(e=>e.href));
   assert.ok(links.length>=3);
   for(const link of links){
@@ -58,9 +62,10 @@ try {
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow '+width+' '+link);
   }
   if(width<896)await page.locator('.menu-toggle').click();
-  await page.locator('header a[href$="#dashboard"]:visible').click();await dashboard.waitFor();
-  assert.equal(new URL(page.url()).hash,'#dashboard');
-  assert.equal(await dashboard.evaluate(e=>document.activeElement===e),true);
+  await page.locator('header a[href$="/dashboard/"]:visible').click();await dashboard.waitFor();
+  assert.equal(new URL(page.url()).pathname,'/mcp/dashboard/');
+  assert.equal(await page.locator('main').evaluate(e=>document.activeElement===e),true);
+  await page.goto(base+'#dashboard');await dashboard.waitFor();assert.equal(new URL(page.url()).pathname,'/mcp/dashboard/');
   assert.deepEqual(errors,[]);await page.close();
  }
 } finally {await browser?.close();server.kill();}

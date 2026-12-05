@@ -37,3 +37,6 @@
 
 ## Chakra UI v3 導入
 公式 https://chakra-ui.com/docs/get-started/installation とテーマ設定を参照。ChakraProvider、Box、Button、NativeSelectを段階導入。既存CSSをトークン原本としpreflight無効、ライトテーマ・ネイティブ操作・進捗キー維持。WD-DES-001〜007、WD-A11Y-001〜008/010、WD-QUA-001/002/004/005、WD-AI-001/002。ドラッグ・複数ロケール対象外。既存性能予算を変更しない。
+
+## React Router DOM
+BrowserRouter basename /mcp、独立ホーム・dashboard/・records/・既存記事URL。静的HTMLを各既知ルートに生成しGitHub Pages直リンク・再読込対応。旧ホームハッシュをNavigateで移行。Link/NavLink、タイトル・本文フォーカス更新、未知ルート案内。既存進捗キー維持。WD-DES-001〜007、WD-A11Y-001〜008/010、WD-QUA-001/002/004/005、WD-AI-001/002。ドラッグ・複数ロケール対象外。性能予算維持。
