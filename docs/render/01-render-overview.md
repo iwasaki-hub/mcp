@@ -1,3 +1,13 @@
+---
+layout: record
+title: 01 Render の基本
+learning_record: true
+service: Render
+record_date: 2026-12-05
+summary: Render の役割、GitHub Pages・Express・Atlas の構成
+status: 基礎・実践記録
+---
+
 # 01 Render の基本
 
 記録日: 2026-12-05

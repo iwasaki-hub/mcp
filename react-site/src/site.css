@@ -2,3 +2,7 @@
 @import './styles/dashboard.css';
 @import './styles/navigation.css';
 @import './styles/icons.css';
+
+.render-lessons { list-style: none; margin: 0 0 var(--s4); padding: 0; }
+.render-lessons li { border-top: 1px solid var(--border); padding-block: var(--s2); }
+.render-lessons li p { margin-bottom: var(--s2); }

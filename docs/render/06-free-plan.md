@@ -1,3 +1,13 @@
+---
+layout: record
+title: 06 無料プランの運用
+learning_record: true
+service: Render
+record_date: 2026-12-05
+summary: 無料稼働枠の共有、休止、利用量確認
+status: 調査済み・残量未確認
+---
+
 # 06 無料プランの運用
 
 記録日: 2026-12-05
