@@ -17,6 +17,9 @@ jobs:
       - run: npm ci --no-fund
       - run: npm audit --audit-level=high
       - run: npm test
+      - run: npm install --no-save --package-lock=false @playwright/test
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/browser-check.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: server-package-lock
