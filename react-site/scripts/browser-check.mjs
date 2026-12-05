@@ -14,6 +14,8 @@ try {
   assert.equal(await page.locator('main h1').count(),1);
   await page.keyboard.press('Tab');assert.equal(await page.locator(':focus').getAttribute('href'),'#main');
   const dashboard=page.locator('#dashboard');
+  assert.equal(await dashboard.locator('.dashboard-stats > div').count(),4);
+  assert.ok(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--chakra-colors-emerald-lab-accent').trim().length>0),'Chakra theme token');
   const toggle=page.locator('.menu-toggle');
   if(width<896){
    assert.equal(await toggle.isVisible(),true);

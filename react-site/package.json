@@ -12,7 +12,9 @@
     "react": "19.2.1",
     "react-dom": "19.2.1",
     "react-markdown": "10.1.0",
-    "remark-gfm": "4.0.1"
+    "remark-gfm": "4.0.1",
+    "@chakra-ui/react": "3.30.0",
+    "@emotion/react": "11.14.0"
   },
   "devDependencies": {
     "@types/react": "19.2.7",

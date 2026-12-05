@@ -34,3 +34,6 @@
 
 ## レスポンシブナビゲーション
 56rem未満はヘッダーのハンバーガーボタンで本文前のメニューを開閉し、PCは既存サイドバーとヘッダーリンクを表示。重なるドロワーを避け、44px目標、aria-expanded/controls、Escapeで閉じてフォーカス復帰、リンク選択で閉じる。既存トークン・URL・進捗維持。WD-DES-001〜007、WD-A11Y-001〜008/010、WD-QUA-001/002/004/005、WD-AI-001/002。ドラッグ・複数ロケール対象外。
+
+## Chakra UI v3 導入
+公式 https://chakra-ui.com/docs/get-started/installation とテーマ設定を参照。ChakraProvider、Box、Button、NativeSelectを段階導入。既存CSSをトークン原本としpreflight無効、ライトテーマ・ネイティブ操作・進捗キー維持。WD-DES-001〜007、WD-A11Y-001〜008/010、WD-QUA-001/002/004/005、WD-AI-001/002。ドラッグ・複数ロケール対象外。既存性能予算を変更しない。
