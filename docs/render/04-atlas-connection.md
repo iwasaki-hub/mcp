@@ -1,3 +1,13 @@
+---
+layout: record
+title: 04 MongoDB Atlas との接続
+learning_record: true
+service: Render
+record_date: 2026-12-05
+summary: 送信元 IP 許可、最小権限、環境変数と初期接続
+status: 実施済み・実クエリ未確認
+---
+
 # 04 MongoDB Atlas との接続
 
 記録日: 2026-12-05

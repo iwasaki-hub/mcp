@@ -1,3 +1,13 @@
+---
+layout: record
+title: 07 トラブルシューティング
+learning_record: true
+service: Render
+record_date: 2026-12-05
+summary: 初回起動失敗の解決と再発時の切り分け
+status: 実施済み・診断案あり
+---
+
 # 07 トラブルシューティング
 
 記録日: 2026-12-05

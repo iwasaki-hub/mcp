@@ -1,3 +1,13 @@
+---
+layout: record
+title: 05 セキュリティ
+learning_record: true
+service: Render
+record_date: 2026-12-05
+summary: IP 制限、秘密情報管理、公開 API の残る課題
+status: 対策実施・残課題あり
+---
+
 # 05 セキュリティ
 
 記録日: 2026-12-05

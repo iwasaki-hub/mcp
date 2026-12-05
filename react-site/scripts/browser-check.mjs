@@ -16,6 +16,16 @@ try {
   assert.equal(await page.locator('svg.lab-icon:not([aria-hidden="true"])').count(),0);
   assert.ok(!(await page.evaluate(()=>performance.getEntriesByType('resource').map(r=>r.name))).some(n=>/\/(Dashboard|RecordDetail|Records)-[^/]+\.js$/.test(n)),'Home must not fetch lazy route chunks');
   await page.keyboard.press('Tab');assert.equal(await page.locator(':focus').getAttribute('href'),'#main');
+  const course=page.locator('#render-course');
+  const renderLinks=course.locator('ol a');assert.equal(await renderLinks.count(),7);
+  const firstRender=await renderLinks.first().getAttribute('href');
+  assert.ok(firstRender.endsWith('/01-render-overview.html'));
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'home overflow '+width);
+  await renderLinks.first().focus();await page.keyboard.press('Enter');
+  await page.locator('main h1').waitFor();assert.ok(new URL(page.url()).pathname.endsWith('/01-render-overview.html'));
+  await page.getByRole('link',{name:'次へ：02 Render MCP の利用'}).click();
+  await page.waitForURL('**/02-render-mcp.html');
+  await page.getByRole('link',{name:'学習ホームへ戻る'}).click();await page.locator('#hero-title').waitFor();
   const dashboard=page.locator('#dashboard');
   await page.evaluate(()=>{window.__spaMarker=123});
   assert.ok(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--chakra-colors-emerald-lab-accent').trim().length>0),'Chakra theme token');
@@ -37,7 +47,7 @@ try {
   assert.equal(new URL(page.url()).pathname,'/mcp/dashboard/');
   if(width<896)assert.equal(await toggle.getAttribute('aria-expanded'),'false');
   else await page.locator('.learning-sidebar a[href$="/dashboard/"]').click();
-  await dashboard.waitFor();assert.equal(await dashboard.locator('.dashboard-stats > div').count(),4);assert.equal(await dashboard.locator('.dashboard-stats svg.lab-icon').count(),4);
+  await dashboard.waitFor();assert.equal(await dashboard.locator('.dashboard-stats > div').count(),4);assert.equal(await dashboard.locator('.dashboard-service').filter({has:page.getByRole('heading',{name:'Render',exact:true})}).locator('li').count(),7);assert.equal(await dashboard.locator('.dashboard-stats svg.lab-icon').count(),4);
   assert.equal(await page.evaluate(()=>window.__spaMarker),123);
   await page.goBack();await page.locator('#hero-title').waitFor();await page.goForward();await dashboard.waitFor();
   const contrast=await page.evaluate(()=>{

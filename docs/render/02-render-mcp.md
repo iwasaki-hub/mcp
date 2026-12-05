@@ -1,3 +1,13 @@
+---
+layout: record
+title: 02 Render MCP の利用
+learning_record: true
+service: Render
+record_date: 2026-12-05
+summary: サービス作成、デプロイ状況・ログ確認と MCP の制限
+status: 実施済み・一部未確認
+---
+
 # 02 Render MCP の利用
 
 記録日: 2026-12-05

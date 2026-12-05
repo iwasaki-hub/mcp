@@ -1,11 +1,11 @@
 ---
 layout: record
-title: "Render Free で Express をデプロイ"
+title: 03 Express のデプロイ実績
 learning_record: true
 service: Render
 record_date: 2026-12-05
-summary: "無料 Web Service の作成、初回起動失敗、Atlas 接続設定後の起動成功を記録"
-status: "実施済み・一部未確認"
+summary: 無料 Web Service の作成、初回起動失敗、Atlas 接続設定後の起動成功
+status: 実施済み・一部未確認
 ---
 
 # 03 Express のデプロイ実績
