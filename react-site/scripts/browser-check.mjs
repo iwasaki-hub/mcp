@@ -61,6 +61,7 @@ try {
   for(const link of links){
    await page.goto(link);await page.locator('main h1').waitFor();
    assert.ok(!(await page.locator('main').innerText()).includes('ページが見つかりません'));
+   if(link.includes('2026-12-05-user-permissions')){const img=page.locator('main img[src$="mongodb-user-permissions.png"]');assert.equal(await img.count(),1);assert.ok(await img.getAttribute('alt'));assert.equal(await page.locator('main a[href$="mongodb-user-permissions.png"]').count(),1);}
    for(const img of await page.locator('main img').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(e=>e.decode());}
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow '+width+' '+link);
   }

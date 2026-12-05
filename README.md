@@ -6,7 +6,7 @@ Model Context Protocol (MCP) を実際に使い、接続方法、操作結果、
 
 | サービス | 状況 |
 | --- | --- |
-| [MongoDB Atlas](docs/mongodb-atlas/README.md) | 無料環境・公式サンプル・独自DBと3コレクション構築済み |
+| [MongoDB Atlas](docs/mongodb-atlas/README.md) | 無料環境・公式サンプル・独自DB・3コレクション・DBユーザーの権限設定確認済み |
 
 ## 運用
 

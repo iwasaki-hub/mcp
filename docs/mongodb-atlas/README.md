@@ -10,6 +10,8 @@ MongoDB Atlas の MCP 連携を安全に学習・検証するための記録。
 
 - [2026-12-05 無料環境と独自データベース](2026-12-05-learning-database.md)
 
+- [2026-12-05 データベースユーザーと権限](2026-12-05-user-permissions.md)
+
 ## 参考資料
 
 - [MongoDB Atlas](https://cloud.mongodb.com/)
