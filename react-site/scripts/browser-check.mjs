@@ -63,7 +63,7 @@ try {
   }else{assert.equal(await toggle.isVisible(),false);}
   const visibleNav=page.locator('.learning-nav:visible');
   assert.equal(await visibleNav.count(),1);
-  assert.equal(await visibleNav.locator('> ul.side-list > li').count(),5);
+  assert.equal(await visibleNav.locator('> ul.side-list > li').count(),6);
   assert.equal(await visibleNav.locator('.side-group').count(),0);
   assert.equal(await visibleNav.locator('.side-empty').count(),1);
   assert.equal(await visibleNav.locator('.side-link[aria-current="page"]').count(),1);
@@ -72,6 +72,21 @@ try {
     assert.equal(await link.evaluate(e=>getComputedStyle(e).flexDirection),'row');
   }
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'navigation overflow '+width);
+  const showAll=visibleNav.getByRole('checkbox',{name:'未学習の記事も表示'});
+  await showAll.check();
+  assert.equal(await visibleNav.locator('.side-sublist[aria-label="Render"] > li').count(),expectedRender.length);
+  const lessonLink=visibleNav.locator('.side-sublist[aria-label="Render"] a').first();
+  const lessonHref=await lessonLink.getAttribute('href');
+  await lessonLink.click();
+  await page.waitForURL(url=>url.pathname===lessonHref);
+  await page.locator('main article h1').waitFor();
+  if(width<896)await toggle.click();
+  await showAll.uncheck();
+  assert.equal(await visibleNav.locator('.side-sublist a[aria-current="page"]').count(),1);
+  await visibleNav.getByRole('link',{name:/学習ホーム/}).click();
+  await page.locator('#hero-title').waitFor();
+  if(width<896)await toggle.click();
+  assert.equal(await visibleNav.locator('.side-group').count(),0);
   const externalHeader=page.locator('header a[href="'+serverDashboardUrl+'"]:visible');
   assert.equal(await externalHeader.count(),1);
   const externalSize=await externalHeader.boundingBox();assert.ok(externalSize.height>=44);
