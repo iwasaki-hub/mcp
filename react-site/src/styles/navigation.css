@@ -1,0 +1,9 @@
+/* Responsive navigation: in-flow disclosure, no overlay or scroll lock. */
+.header-row { display:flex; align-items:center; justify-content:space-between; gap:var(--s2); padding-block:var(--s2); flex-wrap:wrap; }
+.header-row .brand { flex:1 1 auto; min-width:0; }
+.menu-toggle { display:inline-flex; align-items:center; justify-content:center; gap:var(--s2); min-width:var(--target); min-height:var(--target); border:1px solid var(--accent); border-radius:var(--radius); color:var(--accent); background:var(--surface); font:inherit; font-weight:700; padding:var(--s2); cursor:pointer; }
+.menu-toggle:hover { background:var(--accent-soft); }
+.desktop-top-nav,.learning-sidebar { display:none; }
+.mobile-menu { padding-block:var(--s2) var(--s4); border-top:1px solid var(--border); }
+.mobile-menu[hidden] { display:none; }
+@media(min-width:56rem){ .menu-toggle,.mobile-menu { display:none; } .desktop-top-nav,.learning-sidebar { display:block; } }

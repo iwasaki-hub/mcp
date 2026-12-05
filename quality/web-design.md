@@ -40,3 +40,6 @@
 
 ## React Router DOM
 BrowserRouter basename /mcp、独立ホーム・dashboard/・records/・既存記事URL。静的HTMLを各既知ルートに生成しGitHub Pages直リンク・再読込対応。旧ホームハッシュをNavigateで移行。Link/NavLink、タイトル・本文フォーカス更新、未知ルート案内。既存進捗キー維持。WD-DES-001〜007、WD-A11Y-001〜008/010、WD-QUA-001/002/004/005、WD-AI-001/002。ドラッグ・複数ロケール対象外。性能予算維持。
+
+## UI機能分割
+app、layout、pages、components、data、features/progress、stylesへ責務分離。既存DOM・URL・テーマ・保存キー維持。WD-DES-003/006/007、WD-A11Y-001〜008/010、WD-QUA-002/004/005、WD-AI-001/002。ドラッグ・多言語対象外。
