@@ -43,3 +43,6 @@ BrowserRouter basename /mcp、独立ホーム・dashboard/・records/・既存�
 
 ## UI機能分割
 app、layout、pages、components、data、features/progress、stylesへ責務分離。既存DOM・URL・テーマ・保存キー維持。WD-DES-003/006/007、WD-A11Y-001〜008/010、WD-QUA-002/004/005、WD-AI-001/002。ドラッグ・多言語対象外。
+
+## ページ遅延読み込み
+ホームは即時、Dashboard・Records・RecordDetailはReact.lazy/Suspense。読み込み中はrole=status、共通レイアウトとフォーカス維持。Vite manifestの静的依存を再帰集計しgzip初期JS 200KiB、HTML+CSS 100KiBをビルドで強制。記事本文データは既存のeager取得を維持。WD-DES-006、WD-A11Y-003/008、WD-QUA-001/002/004/005、WD-AI-001/002。
