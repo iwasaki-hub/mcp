@@ -55,3 +55,6 @@ Lucide Reactの名前付きimport、共通Icon、18px標準・線幅1.75・curre
 
 ## Render 学習コース（2026-12-05）
 ホームに実践結果と未確認事項、番号順7記事のロードマップ。既存の一覧・サービス別ナビ・進捗に同じ Markdown メタデータを利用し、記事内に前後リンク。既存記事URL・保存キー・Emerald Techトークン・56rem切替を維持。新規依存・フォーム・API通信なし。WD-DES-001〜007、WD-A11Y-001〜008/010、WD-QUA-001/002/004/005、WD-AI-001/002。ドラッグ・複数ロケール対象外。既存性能予算維持（JS 200 KiB、HTML+CSS 100 KiB gzip）。
+
+## Express EJS ダッシュボード（2026-12-05）
+/dashboard に読み取り専用の SSR 画面。既存 JSON API 保持。主要フローは状態確認→再確認または health JSON→React 学習記事。Emerald Tech の色・余白・44px操作目標を server/public/dashboard.css に再現。コンテンツ幅に応じた自動グリッド、単一見出し、スキップリンク、状態を文字で表示。日本語、既存対象環境、HTML+CSS gzip 100KiB、ブラウザ JS なし。WD-DES-001〜007、WD-A11Y-001〜006/008/010、WD-QUA-001/002/004/005、WD-AI-001/002。フォーム・ドラッグ・複数ロケール対象外。

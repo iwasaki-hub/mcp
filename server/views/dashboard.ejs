@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Server Dashboard | MCP Learning Lab</title>
+<link rel="stylesheet" href="/dashboard.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header><div class="wrap top"><a class="brand" href="/dashboard">MCP Learning Lab <span>Server</span></a><nav aria-label="主要メニュー"><a href="/dashboard" aria-current="page">ダッシュボード</a><a href="https://iwasaki-hub.github.io/mcp/">学習サイト</a></nav></div></header>
+<main id="main" class="wrap" tabindex="-1">
+<section class="hero" aria-labelledby="title">
+<p class="eyebrow">BACKEND / EJS</p>
+<h1 id="title">サーバーダッシュボード</h1>
+<p>Express が EJS テンプレートを HTML に変換して返す、サーバーサイドレンダリングの学習画面です。</p>
+<p class="muted">ページ表示時点の状態です。自動監視ではありません。</p>
+<a class="button" href="/dashboard">状態を再確認する</a>
+</section>
+<section aria-labelledby="status-title">
+<h2 id="status-title">接続と稼働状況</h2>
+<div class="cards">
+<article class="card"><h3>Express</h3><p class="state">応答成功</p><p>HTTP サーバーがこの HTML を返しました。</p><a href="/">JSON API を確認</a></article>
+<article class="card"><h3>MongoDB</h3><p class="state <%= connected ? '' : 'warning' %>"><%= connected ? '接続済み' : '未接続' %></p><p>ドライバーの接続状態。DB 実クエリは検証していません。</p><a href="/health">ヘルスチェック JSON を確認</a></article>
+<article class="card"><h3>レンダリング</h3><p class="state">EJS / SSR</p><p>ブラウザ側 JavaScript なしで表示します。</p></article>
+</div>
+</section>
+<section class="card section" aria-labelledby="flow-title">
+<h2 id="flow-title">サーバーの仕組み</h2>
+<ol class="flow">
+<li><strong>ブラウザ</strong><span>GET /dashboard</span></li>
+<li><strong>Express</strong><span>接続状態を取得</span></li>
+<li><strong>EJS</strong><span>HTML を生成して応答</span></li>
+</ol>
+<p>MongoDB Atlas への接続は Express が管理します。秘密情報や DB の内容は HTML に含めません。</p>
+</section>
+<section class="card section" aria-labelledby="learning-title">
+<h2 id="learning-title">Render 学習コース</h2>
+<p>デプロイ、接続設定、セキュリティの実践記録は既存の React 学習サイトで読めます。</p>
+<a class="button" href="https://iwasaki-hub.github.io/mcp/docs/render/01-render-overview.html">Render の基礎から学ぶ</a>
+<a href="https://iwasaki-hub.github.io/mcp/dashboard/">学習進捗を管理する</a>
+</section>
+</main>
+<footer class="wrap">MCP 実践・学習記録 · Express + EJS</footer>
+</body>
+</html>
