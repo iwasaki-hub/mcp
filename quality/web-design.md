@@ -46,3 +46,6 @@ app、layout、pages、components、data、features/progress、stylesへ責務�
 
 ## ページ遅延読み込み
 ホームは即時、Dashboard・Records・RecordDetailはReact.lazy/Suspense。読み込み中はrole=status、共通レイアウトとフォーカス維持。Vite manifestの静的依存を再帰集計しgzip初期JS 200KiB、HTML+CSS 100KiBをビルドで強制。記事本文データは既存のeager取得を維持。WD-DES-006、WD-A11Y-003/008、WD-QUA-001/002/004/005、WD-AI-001/002。
+
+## 共通アイコン
+Lucide Reactの名前付きimport、共通Icon、18px標準・線幅1.75・currentColor。装飾SVGはaria-hidden、文字ラベル維持。既存テーマ・性能予算維持。WD-DES-003/007、WD-A11Y-002/003/006、WD-QUA-002/004/005、WD-AI-001/002。

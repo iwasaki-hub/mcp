@@ -12,6 +12,8 @@ try {
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base);await page.locator('main h1').waitFor();
   assert.equal(await page.locator('main h1').count(),1);
+  assert.ok(await page.locator('header svg.lab-icon').count()>0);
+  assert.equal(await page.locator('svg.lab-icon:not([aria-hidden="true"])').count(),0);
   assert.ok(!(await page.evaluate(()=>performance.getEntriesByType('resource').map(r=>r.name))).some(n=>/\/(Dashboard|RecordDetail|Records)-[^/]+\.js$/.test(n)),'Home must not fetch lazy route chunks');
   await page.keyboard.press('Tab');assert.equal(await page.locator(':focus').getAttribute('href'),'#main');
   const dashboard=page.locator('#dashboard');
@@ -35,7 +37,7 @@ try {
   assert.equal(new URL(page.url()).pathname,'/mcp/dashboard/');
   if(width<896)assert.equal(await toggle.getAttribute('aria-expanded'),'false');
   else await page.locator('.learning-sidebar a[href$="/dashboard/"]').click();
-  await dashboard.waitFor();assert.equal(await dashboard.locator('.dashboard-stats > div').count(),4);
+  await dashboard.waitFor();assert.equal(await dashboard.locator('.dashboard-stats > div').count(),4);assert.equal(await dashboard.locator('.dashboard-stats svg.lab-icon').count(),4);
   assert.equal(await page.evaluate(()=>window.__spaMarker),123);
   await page.goBack();await page.locator('#hero-title').waitFor();await page.goForward();await dashboard.waitFor();
   const contrast=await page.evaluate(()=>{
