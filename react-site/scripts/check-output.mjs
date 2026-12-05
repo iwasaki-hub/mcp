@@ -5,3 +5,5 @@ assert.ok(existsSync('dist/assets/images/mongodb-atlas-structure.png'));
 assert.ok(existsSync('dist/.nojekyll'));
 assert.match(readFileSync('dist/index.html','utf8'),/\/mcp\/assets\//);
 console.log('Output routes and image verified');
+for(const route of ['dashboard','records'])assert.ok(existsSync('dist/'+route+'/index.html'));
+assert.ok(existsSync('dist/404.html'));
