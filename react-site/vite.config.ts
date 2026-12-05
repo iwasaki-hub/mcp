@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import { cpSync, mkdirSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 const root = resolve(import.meta.dirname, '..');
-export default defineConfig({
+export default defineConfig({build:{manifest:true},
   base: '/mcp/',
   plugins: [react(), {
     name: 'preserve-legacy-paths',

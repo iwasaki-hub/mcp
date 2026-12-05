@@ -12,6 +12,7 @@ try {
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base);await page.locator('main h1').waitFor();
   assert.equal(await page.locator('main h1').count(),1);
+  assert.ok(!(await page.evaluate(()=>performance.getEntriesByType('resource').map(r=>r.name))).some(n=>/\/(Dashboard|RecordDetail|Records)-[^/]+\.js$/.test(n)),'Home must not fetch lazy route chunks');
   await page.keyboard.press('Tab');assert.equal(await page.locator(':focus').getAttribute('href'),'#main');
   const dashboard=page.locator('#dashboard');
   await page.evaluate(()=>{window.__spaMarker=123});
@@ -64,7 +65,7 @@ try {
   if(width<896)await page.locator('.menu-toggle').click();
   await page.locator('header a[href$="/dashboard/"]:visible').click();await dashboard.waitFor();
   assert.equal(new URL(page.url()).pathname,'/mcp/dashboard/');
-  assert.equal(await page.locator('main').evaluate(e=>document.activeElement===e),true);
+  await page.waitForFunction(()=>document.activeElement===document.getElementById('main'));
   await page.goto(base+'#dashboard');await dashboard.waitFor();assert.equal(new URL(page.url()).pathname,'/mcp/dashboard/');
   assert.deepEqual(errors,[]);await page.close();
  }
