@@ -7,7 +7,7 @@
 
 ```sh
 cd server
-npm install
+npm ci
 cp .env.example .env
 npm test
 npm start
@@ -19,9 +19,9 @@ GET / は稼働確認、GET /health はドライバーの接続状態に応じ�
 
 ## Render 設定案（未実施）
 
-Root Directory: server、Build: npm install、Start: npm start、Health Check: /health。
+Root Directory: server、Build: npm ci、Start: npm start、Health Check: /health。
 MONGODB_URI は Render の秘密環境変数に設定。送信元 IP 範囲は別途承認後に Atlas へ登録する。
-ロックファイルはローカルの npm レジストリ接続不可のため未生成。CI で依存取得・監査・テストを実施し、マージ前に lockfile を生成・確認して npm ci に切り替えること。
+package-lock.json を管理し、ローカルと CI は npm ci で固定された依存を取得する。依存更新時は npm install でロックファイルを更新し、差分・監査・テストを確認する。
 
 ## 検証範囲
 
