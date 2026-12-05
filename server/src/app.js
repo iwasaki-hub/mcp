@@ -6,12 +6,16 @@ export function createApp(isConnected) {
   app.disable('x-powered-by');
   app.set('view engine', 'ejs');
   app.set('views', fileURLToPath(new URL('../views/', import.meta.url)));
+  app.get('/favicon.svg', (_req, res) => {
+    res.set({'X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; sandbox"});
+    res.type('image/svg+xml').sendFile(fileURLToPath(new URL('../public/favicon.svg', import.meta.url)));
+  });
   app.get('/dashboard.css', (_req, res) => res.sendFile(fileURLToPath(new URL('../public/dashboard.css', import.meta.url))));
   app.get('/dashboard', (_req, res) => {
     const connected = Boolean(isConnected());
     res.set({
       'Cache-Control': 'no-store',
-      'Content-Security-Policy': "default-src 'none'; style-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+      'Content-Security-Policy': "default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'no-referrer'
     });

@@ -16,6 +16,14 @@ try {
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base);await page.locator('main h1').waitFor();
   assert.equal(await page.locator('main h1').count(),1);
+  const favicon=page.locator('head link[rel="icon"]');
+  assert.equal(await favicon.count(),1);
+  const iconUrl=await favicon.evaluate(e=>e.href);
+  assert.equal(iconUrl,base+'favicon.svg');
+  const iconResponse=await page.request.get(iconUrl);
+  assert.equal(iconResponse.status(),200);
+  assert.match(iconResponse.headers()['content-type'],/image\/svg\+xml/);
+  assert.match(await iconResponse.text(),/<svg\b/);
   assert.ok(await page.locator('header svg.lab-icon').count()>0);
   assert.equal(await page.locator('svg.lab-icon:not([aria-hidden="true"])').count(),0);
   assert.ok(!(await page.evaluate(()=>performance.getEntriesByType('resource').map(r=>r.name))).some(n=>/\/(Dashboard|RecordDetail|Records)-[^/]+\.js$/.test(n)),'Home must not fetch lazy route chunks');
@@ -53,6 +61,16 @@ try {
    assert.equal(await toggle.evaluate(e=>document.activeElement===e),true);
    await toggle.click();
   }else{assert.equal(await toggle.isVisible(),false);}
+  const visibleNav=page.locator('.learning-nav:visible');
+  assert.equal(await visibleNav.count(),1);
+  assert.equal(await visibleNav.locator('> ul.side-list > li').count(),4+await visibleNav.locator('.side-group').count());
+  assert.equal(await visibleNav.locator('.side-sublist[aria-label="Render"] > li').count(),expectedRender.length);
+  assert.equal(await visibleNav.locator('.side-link[aria-current="page"]').count(),1);
+  for(const link of await visibleNav.locator('.side-link').all()){
+    const bounds=await link.boundingBox();assert.ok(bounds&&bounds.height>=44);
+    assert.equal(await link.evaluate(e=>getComputedStyle(e).flexDirection),'row');
+  }
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'navigation overflow '+width);
   const externalHeader=page.locator('header a[href="'+serverDashboardUrl+'"]:visible');
   assert.equal(await externalHeader.count(),1);
   const externalSize=await externalHeader.boundingBox();assert.ok(externalSize.height>=44);
@@ -86,6 +104,7 @@ try {
   assert.ok(links.length>=3);
   for(const link of links){
    await page.goto(link);await page.locator('main h1').waitFor();
+   assert.equal(await page.locator('head link[rel="icon"]').evaluate(e=>e.href),base+'favicon.svg');
    assert.ok(!(await page.locator('main').innerText()).includes('ページが見つかりません'));
    if(link.includes('2026-12-05-user-permissions')){const img=page.locator('main img[src$="mongodb-user-permissions.png"]');assert.equal(await img.count(),1);assert.ok(await img.getAttribute('alt'));assert.equal(await page.locator('main a[href$="mongodb-user-permissions.png"]').count(),1);}
    for(const img of await page.locator('main img').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(e=>e.decode());}
