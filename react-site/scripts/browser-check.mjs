@@ -63,8 +63,9 @@ try {
   }else{assert.equal(await toggle.isVisible(),false);}
   const visibleNav=page.locator('.learning-nav:visible');
   assert.equal(await visibleNav.count(),1);
-  assert.equal(await visibleNav.locator('> ul.side-list > li').count(),4+await visibleNav.locator('.side-group').count());
-  assert.equal(await visibleNav.locator('.side-sublist[aria-label="Render"] > li').count(),expectedRender.length);
+  assert.equal(await visibleNav.locator('> ul.side-list > li').count(),5);
+  assert.equal(await visibleNav.locator('.side-group').count(),0);
+  assert.equal(await visibleNav.locator('.side-empty').count(),1);
   assert.equal(await visibleNav.locator('.side-link[aria-current="page"]').count(),1);
   for(const link of await visibleNav.locator('.side-link').all()){
     const bounds=await link.boundingBox();assert.ok(bounds&&bounds.height>=44);
@@ -90,13 +91,26 @@ try {
    return [['--text','--bg'],['--muted','--bg'],['--accent','--bg'],['--accent','--surface'],['--accent','--accent-soft'],['--accent-hover','--surface'],['--focus','--bg']].map(([a,b])=>{const x=lum(css.getPropertyValue(a)),y=lum(css.getPropertyValue(b));return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)});
   });
   assert.ok(contrast.every(v=>v>=4.5),'theme contrast '+contrast);
-  const select=dashboard.locator('select').first();
-  await select.selectOption('学習済み');
+  const renderGroup=dashboard.locator('.dashboard-service').filter({has:page.getByRole('heading',{name:'Render',exact:true})});
+  const select=renderGroup.locator('select').first();
+  const second=renderGroup.locator('select').nth(1);
+  const assertFiltered=async count=>{
+   if(width<896)await toggle.click();
+   assert.equal(await visibleNav.locator('.side-sublist[aria-label="Render"] > li').count(),count);
+   assert.equal(await visibleNav.locator('.side-group').count(),count?1:0);
+   assert.equal(await visibleNav.locator('.side-empty').count(),count?0:1);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   if(width<896)await toggle.click();
+  };
+  await select.selectOption('学習中');await assertFiltered(1);
+  await second.selectOption('学習済み');await assertFiltered(2);
+  await second.selectOption('未学習');await assertFiltered(1);
+  await select.selectOption('学習済み');await assertFiltered(1);
   assert.ok((await dashboard.locator('[role=status]').innerText()).includes('保存しました'));
   await page.reload();await dashboard.waitFor();
-  assert.equal(await select.inputValue(),'学習済み');
+  assert.equal(await select.inputValue(),'学習済み');await assertFiltered(1);
   await select.focus();await page.keyboard.press('Home');await page.keyboard.press('Enter');
-  await select.selectOption('未学習');
+  await select.selectOption('未学習');await assertFiltered(0);
   assert.equal(await dashboard.locator('progress').getAttribute('value'),'0');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'dashboard overflow '+width);
   await page.goto(base+'records/');await page.locator('#records-title').waitFor();
