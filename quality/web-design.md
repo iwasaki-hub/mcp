@@ -49,3 +49,6 @@ app、layout、pages、components、data、features/progress、stylesへ責務�
 
 ## 共通アイコン
 Lucide Reactの名前付きimport、共通Icon、18px標準・線幅1.75・currentColor。装飾SVGはaria-hidden、文字ラベル維持。既存テーマ・性能予算維持。WD-DES-003/007、WD-A11Y-002/003/006、WD-QUA-002/004/005、WD-AI-001/002。
+
+## ユーザー権限比較図
+固定版索引・AI確認。既存記事CSSの可変幅、代替テキスト、等価説明、原寸リンクを利用。WD-DES-003/006/007、WD-A11Y-002/003/010、WD-QUA-002/004/005、WD-AI-001/002。既存性能予算維持。フォーム・ドラッグ・多言語対象外。
