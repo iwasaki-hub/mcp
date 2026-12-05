@@ -1,6 +1,10 @@
 import { chromium } from '@playwright/test';
 import { spawn } from 'node:child_process';
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+const expectedRender = readdirSync(new URL('../../docs/render/', import.meta.url)).filter(f => f.endsWith('.md') && /^---\r?\n[\s\S]*?\r?\nlearning_record: true\r?\n/.test(readFileSync(new URL('../../docs/render/'+f, import.meta.url),'utf8'))).sort();
+assert.ok(expectedRender.length >= 7);
+const serverDashboardUrl = 'https://mcp-learning-api.onrender.com/dashboard';
 const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port','4173','--strictPort'],{stdio:'inherit'});
 let browser;
 try {
@@ -17,7 +21,15 @@ try {
   assert.ok(!(await page.evaluate(()=>performance.getEntriesByType('resource').map(r=>r.name))).some(n=>/\/(Dashboard|RecordDetail|Records)-[^/]+\.js$/.test(n)),'Home must not fetch lazy route chunks');
   await page.keyboard.press('Tab');assert.equal(await page.locator(':focus').getAttribute('href'),'#main');
   const course=page.locator('#render-course');
-  const renderLinks=course.locator('ol a');assert.equal(await renderLinks.count(),7);
+  const renderLinks=course.locator('ol a');assert.equal(await renderLinks.count(),expectedRender.length);
+  assert.deepEqual(await renderLinks.evaluateAll(es=>es.map(e=>new URL(e.href).pathname.split('/').at(-1))),expectedRender.map(f=>f.replace(/\.md$/,'.html')));
+  const serverLink=course.getByRole('link',{name:'サーバーダッシュボード（EJS）'});
+  assert.equal(await serverLink.getAttribute('href'),serverDashboardUrl);
+  assert.equal(await serverLink.getAttribute('target'),null);
+  await page.route(serverDashboardUrl,route=>route.fulfill({status:200,contentType:'text/html',body:'<h1>External navigation test</h1>'}));
+  await serverLink.focus();await page.keyboard.press('Enter');await page.waitForURL(serverDashboardUrl);
+  await page.goBack();await page.locator('#hero-title').waitFor();
+  await page.unroute(serverDashboardUrl);
   const firstRender=await renderLinks.first().getAttribute('href');
   assert.ok(firstRender.endsWith('/01-render-overview.html'));
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'home overflow '+width);
@@ -41,13 +53,17 @@ try {
    assert.equal(await toggle.evaluate(e=>document.activeElement===e),true);
    await toggle.click();
   }else{assert.equal(await toggle.isVisible(),false);}
+  const externalHeader=page.locator('header a[href="'+serverDashboardUrl+'"]:visible');
+  assert.equal(await externalHeader.count(),1);
+  const externalSize=await externalHeader.boundingBox();assert.ok(externalSize.height>=44);
+  if(width>=896)assert.equal(await page.locator('.learning-sidebar a[href="'+serverDashboardUrl+'"]:visible').count(),1);
   const headerLink=page.locator('header a[href$="/dashboard/"]:visible');
   assert.equal(await headerLink.count(),1);
   await headerLink.focus();await page.keyboard.press('Enter');
   assert.equal(new URL(page.url()).pathname,'/mcp/dashboard/');
   if(width<896)assert.equal(await toggle.getAttribute('aria-expanded'),'false');
   else await page.locator('.learning-sidebar a[href$="/dashboard/"]').click();
-  await dashboard.waitFor();assert.equal(await dashboard.locator('.dashboard-stats > div').count(),4);assert.equal(await dashboard.locator('.dashboard-service').filter({has:page.getByRole('heading',{name:'Render',exact:true})}).locator('li').count(),7);assert.equal(await dashboard.locator('.dashboard-stats svg.lab-icon').count(),4);
+  await dashboard.waitFor();assert.equal(await dashboard.locator('.dashboard-stats > div').count(),4);assert.equal(await dashboard.locator('.dashboard-service').filter({has:page.getByRole('heading',{name:'Render',exact:true})}).locator('li').count(),expectedRender.length);assert.equal(await dashboard.locator('.dashboard-stats svg.lab-icon').count(),4);
   assert.equal(await page.evaluate(()=>window.__spaMarker),123);
   await page.goBack();await page.locator('#hero-title').waitFor();await page.goForward();await dashboard.waitFor();
   const contrast=await page.evaluate(()=>{
