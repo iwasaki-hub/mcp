@@ -7,3 +7,14 @@
 .mobile-menu { padding-block:var(--s2) var(--s4); border-top:1px solid var(--border); }
 .mobile-menu[hidden] { display:none; }
 @media(min-width:56rem){ .menu-toggle,.mobile-menu { display:none; } .desktop-top-nav,.learning-sidebar { display:block; } }
+
+/* Hierarchical list: one row per link, icon beside wrapping label. */
+.learning-nav .side-list,.learning-nav .side-sublist { display:block; list-style:none; margin:0; padding:0; }
+.learning-nav .side-list > li,.learning-nav .side-sublist > li { min-width:0; }
+.learning-nav .side-link { display:flex; flex-direction:row; align-items:center; justify-content:flex-start; gap:var(--s2); min-height:var(--target); width:100%; overflow-wrap:anywhere; text-decoration:none; }
+.learning-nav .side-link > .lab-icon { flex:0 0 auto; }
+.learning-nav .side-link > span { min-width:0; }
+.learning-nav .side-link .current-label { display:block; }
+.learning-nav .side-heading { display:flex; align-items:center; gap:var(--s2); }
+.learning-nav .side-sublist { margin-inline-start:var(--s3); padding-inline-start:var(--s2); border-inline-start:1px solid var(--border); }
+.learning-nav .side-sublist > li + li,.learning-nav .side-list > li + li:not(.side-group) { border-top:1px solid var(--border); }

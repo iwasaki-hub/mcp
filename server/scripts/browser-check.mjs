@@ -16,6 +16,11 @@ try {
     connected = true;
     const response = await page.goto(base + '/dashboard');
     assert.equal(response.status(), 200);
+    const iconUrl=await page.locator('head link[rel="icon"]').evaluate(e=>e.href);
+    assert.equal(iconUrl,base+'/favicon.svg');
+    const icon=await page.request.get(iconUrl);
+    assert.equal(icon.status(),200);
+    assert.match(icon.headers()['content-type'],/image\/svg\+xml/);
     assert.equal(await page.locator('h1').count(), 1);
     assert.equal(await page.locator('html').getAttribute('lang'), 'ja');
     assert.equal(await page.locator('.state').nth(1).innerText(), '接続済み');

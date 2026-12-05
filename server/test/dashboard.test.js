@@ -10,6 +10,10 @@ test('EJS dashboard is read-only, renders both connection states and meets budge
   await once(server, 'listening');
   try {
     const base = 'http://127.0.0.1:' + server.address().port;
+    const icon = await fetch(base + '/favicon.svg');
+    assert.equal(icon.status, 200);
+    assert.match(icon.headers.get('content-type'), /image\/svg\+xml/);
+    assert.match(await icon.text(), /<svg\b/);
     const css = await fetch(base + '/dashboard.css');
     assert.equal(css.status, 200);
     assert.match(css.headers.get('content-type'), /text\/css/);
@@ -22,6 +26,8 @@ test('EJS dashboard is read-only, renders both connection states and meets budge
       assert.equal(response.headers.get('cache-control'), 'no-store');
       assert.match(response.headers.get('content-security-policy'), /default-src 'none'/);
       const html = await response.text();
+      assert.match(html, /rel="icon" type="image\/svg\+xml" href="\/favicon.svg"/);
+      assert.match(response.headers.get('content-security-policy'), /img-src 'self'/);
       assert.match(html, /<html lang="ja">/);
       assert.match(html, /サーバーダッシュボード/);
       assert.match(html, state ? />接続済み</ : />未接続</);
